@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>حاسبة نسبتنا والصافي</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="حاسبة لنسبتنا من المبلغ الواصل وصافي المستلم بـ USDT بعد كل العمولات.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f3f4f6);--soft:light-dark(#595959,#b0b5bd);--line:light-dark(#d4d4d4,#3a404a);--blue:light-dark(#0a4be0,#7fa6ff);--red:light-dark(#d11a14,#ff7d76);--field:light-dark(#0a4be0,#12348f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.35;margin-block:0 4px}h2{font-size:clamp(22px,3vw,30px);line-height:1.45;margin-block:0 12px}
+p{max-width:68ch;margin-block:0 12px}.band>p{margin-inline:auto;max-width:1160px}
+small,.soft{color:var(--soft);font-size:14px}a{color:var(--blue)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}.wide{grid-column:1/-1}
+label{display:block;font-weight:500;font-size:15px}
+input,select{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;padding:6px 12px;margin-top:4px}
+input{direction:ltr;text-align:end}
+button{min-height:44px;font:inherit;font-weight:500;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:4px;padding:6px 14px;cursor:pointer}button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.out{background:var(--field);color:#fff;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:center}
+.out b{display:block;font-size:clamp(38px,6vw,64px);line-height:1.3}.out p{margin:0}.out .row{margin-top:16px}.out button{color:#fff;border-color:#fff}
+ol.route{list-style:none;padding:0;margin-block:36px 0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.route li{position:relative;padding:34px 0 0;padding-inline-end:10px}
+.route li::before{content:"";position:absolute;top:8px;inset-inline:0;height:8px;background:var(--blue)}.route li:last-child::before{inset-inline-end:auto;width:12px}
+.route li::after{content:"";position:absolute;top:0;inset-inline-start:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--ink)}
+.route strong,.route span,.route em{display:block}.route span{font-size:21px;font-weight:700}.route em{font-style:normal;color:var(--red);font-size:15px;font-weight:500}
+.bars>div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.bars i{display:block;height:20px;background:var(--blue)}.bars .bad i{background:var(--red)}.bars b{text-align:end}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+.rule{border-top:8px solid var(--ink)}li{margin-bottom:8px}ul,ol.steps{padding-inline-start:22px;margin-top:0}
+.big{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.35;color:var(--red)}
+@media(max-width:720px){.tool,.two{grid-template-columns:minmax(0,1fr)}
+ol.route{grid-template-columns:minmax(0,1fr)}.route li{padding:0 40px 22px 0;padding-inline:40px 0}.route li::before{top:6px;bottom:-6px;height:auto;inset-inline:8px auto;width:8px}.route li:last-child::before{display:none}
+.bars>div{grid-template-columns:minmax(0,1fr) auto}.bars .t{grid-column:1/-1;grid-row:2}}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:10px 6px;border-top:1px solid var(--line)}th{font-weight:500;color:var(--soft);font-size:14px;border:0}tr.on td{font-weight:700;color:var(--blue)}td.neg{color:var(--red)!important}
+.out{gap:18px}.out b{font-size:clamp(34px,5vw,54px)}.out .row{margin-top:0}.out hr{width:100%;border:0;border-top:1px solid #ffffff80;margin:0}
+[hidden]{display:none!important}.warn{border:2px solid var(--red);padding:12px 16px;margin-top:20px!important}
+</style></head><body><main>
+<section class="band">
+<h1>كم يصله، وكم يبقى لنا؟</h1>
+<p>نسبتنا تُحسب من المبلغ الذي وصل Stripe، بعد عمولات البيع.</p>
+<div class="tool">
+<div class="fields">
+<label>أريد أن أحسب<select id="mode"><option value="net">الناتج من مبلغ</option><option value="gross">المبلغ اللازم لصافٍ محدد</option></select></label>
+<label><span id="amtL"></span><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="100"></label>
+<label class="wide">نوع المبلغ<select id="ch"><option value="bal">وصل Stripe بعد عمولات البيع</option><option value="kofi">دفعه العميل عبر Ko-fi</option><option value="managed">دفعه العميل عبر Managed Payments</option><option value="plain">دفعه العميل عبر Stripe العادي</option></select></label>
+<label class="sale">بطاقة العميل<select id="card"><option value="intl">غير أمريكية</option><option value="us">أمريكية</option></select></label>
+<label class="sale">عدد دفعات العملاء<input id="n" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+<label>نسبتنا من الواصل ‏%<input id="cut" type="number" inputmode="decimal" min="0" max="99" step="any" value="10"></label>
+<label>عدد الحوالات<input id="k" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+<label class="wide">رسوم التحويل على من؟<select id="who"><option value="us">علينا، ويصله صافيًا</option><option value="him">على المستلم</option></select></label>
+</div>
+<div class="out" aria-live="polite"><div><p>يصل المستلم</p><b id="he"></b></div><hr><div><p>يبقى لنا فعلًا</p><b id="our"></b><p id="sub"></p></div><div class="row"><button id="copy">انسخ النتيجة</button><button id="link">انسخ رابط هذا الحساب</button></div></div>
+</div>
+<p class="warn" id="tip"></p>
+<ol class="route" id="route"></ol>
+</section>
+<section class="band rule"><div class="two">
+<div><h2>إذا تغيّرت النسبة</h2><table><thead><tr><th>نسبتنا</th><th>يصله</th><th>يبقى لنا</th></tr></thead><tbody id="tp"></tbody></table></div>
+<div><h2>إذا تغيّر المبلغ الواصل</h2><table><thead><tr><th>وصل Stripe</th><th>يصله</th><th>يبقى لنا</th></tr></thead><tbody id="ta"></tbody></table></div>
+</div></section>
+<section class="band rule">
+<h2>عدّل الرسوم</h2>
+<p><strong>عمولة USDT ورسم الحوالة غير مؤكدين بعد.</strong> عدّلهما بعد مراجعة عملية تحويل فعلية.</p>
+<div class="rates">
+<label>التحويل إلى USDT ‏%<input id="rc" type="number" min="0" max="99" step="any" value="5"></label>
+<label>رسم الوصول لكل حوالة $<input id="rt" type="number" min="0" step="any" value="2.5"></label>
+<label>رسم Relay لكل حوالة $<input id="rr" type="number" min="0" step="any" value="0"></label>
+<label>عمولة Ko-fi ‏%<input id="rk" type="number" min="0" step="any" value="5"></label>
+<label>Managed Payments ‏%<input id="rm" type="number" min="0" step="any" value="3.5"></label>
+<label>Stripe، بطاقة غير أمريكية %<input id="ri" type="number" min="0" step="any" value="4.4"></label>
+<label>Stripe، بطاقة أمريكية %<input id="ru" type="number" min="0" step="any" value="2.9"></label>
+<label>رسم Stripe الثابت لكل دفعة $<input id="rf" type="number" min="0" step="any" value="0.30"></label>
+</div>
+<button id="reset">أعد القيم الأصلية</button>
+</section>
+<section class="band rule"><h2>التوصية</h2>
+<ul><li>نسبتنا 10% من المبلغ الواصل إلى Stripe، لا من المبلغ الذي دفعه العميل.</li>
+<li>إذا كانت رسوم التحويل علينا فاجمع المبالغ في حوالة واحدة، لأن رسم الحوالة ثابت.</li>
+<li>لا تعد المستلم برقم نهائي قبل تأكيد عمولة USDT بعملية فعلية.</li></ul></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),ids=['mode','amt','ch','card','n','cut','k','who','rc','rt','rr','rk','rm','ri','ru','rf'];
+const init=Object.fromEntries(ids.map(i=>[i,$(i).value])),KEY='cut-calc-v1';
+const num=i=>Math.max(0,parseFloat($(i).value)||0),cnt=i=>Math.max(1,Math.round(num(i))),pct=i=>Math.min(99,num(i))/100;
+const cents=v=>Math.round((v+Math.sign(v)*1e-9)*100)/100,n2=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const b=t=>`<bdi dir="ltr">${t}</bdi>`,usd=v=>b((v<0?'-$':'$')+n2(Math.abs(v))),tet=v=>b(n2(v)+' USDT'),pc=v=>b(v.toFixed(1)+'%');
+const T=()=>cnt('k')*(num('rt')+num('rr'));
+function split(A,x,t=T()){const c=pct('rc');if($('who').value==='us'){const he=cents(A*(1-x)),sw=cents(he/(1-c)-he);return{he,sw,t,our:cents(A-he-sw-t)}}
+ const our=cents(A*x),u=A-our-t,sw=cents(Math.max(0,u)*c);return{he:cents(Math.max(0,u-sw)),sw,t,our,low:u<=0}}
+function draw(){
+ const ch=$('ch').value,sale=ch!=='bal',us=$('who').value==='us',rev=$('mode').value==='gross',x=pct('cut'),c=pct('rc'),V=num('amt');
+ const p=sale?(num($('card').value==='us'?'ru':'ri')+(ch==='kofi'?num('rk'):ch==='managed'?num('rm'):0))/100:0,f=sale?num('rf')*cnt('n'):0;
+ let G=V;if(rev){const A=us?V/(1-x):(V/(1-c)+T())/(1-x);G=Math.ceil(((A+f)/(1-p))*100-1e-6)/100}
+ const fee=cents(G*p+f),A=cents(Math.max(0,G-fee)),r=split(A,x);
+ document.querySelectorAll('.sale').forEach(e=>e.hidden=!sale);
+ $('amtL').textContent=rev?'الصافي المطلوب للمستلم USDT':'المبلغ بالدولار';
+ $('he').innerHTML=tet(r.he);$('our').innerHTML=usd(r.our);
+ $('sub').innerHTML=A>0?`${pc(r.our/A*100)} من ${usd(A)} التي وصلت Stripe${rev?`، والمبلغ اللازم ${usd(G)}`:''}`:'المبلغ لا يغطي العمولات.';
+ const want=us&&A>0?(1-(1-c)*(1-x-T()/A))*100:0;
+ $('tip').innerHTML=r.low?'المبلغ لا يغطي رسوم التحويل.':us?(r.our<0?'<strong>هذه النسبة خاسرة.</strong> ':'')+(want>0&&want<100?`رسوم التحويل تأخذ ${usd(cents(r.sw+r.t))} من نسبتنا. ليبقى لنا ${pc(x*100)} فعليًا، اجعل النسبة ${pc(want)}.`:'المبلغ صغير على هذه الرسوم.'):`رسوم التحويل ${usd(cents(r.sw+r.t))} تُخصم من المستلم، ونسبتنا تبقى كاملة.`;
+ const st=[];if(sale)st.push(['دفع العميل',usd(G),'']);st.push(['وصل Stripe',usd(A),sale?'خُصم '+usd(fee):'']);
+ const send=us?cents(r.he+r.sw+r.t):cents(A-r.our);
+ st.push(['نرسل من Relay',usd(send),us?'':'بعد نسبتنا '+usd(r.our)],['USDC بعد الحوالة',usd(Math.max(0,cents(send-r.t))),'خُصم '+usd(r.t)],['يصل المستلم',tet(r.he),'خُصم '+usd(r.sw)]);
+ $('route').style.setProperty('--n',st.length);
+ $('route').innerHTML=st.map(([a,v,d])=>`<li><strong>${a}</strong><span>${v}</span><em>${d}</em></li>`).join('');
+ const row=(l,q,on)=>`<tr class="${on?'on':''}"><td>${l}</td><td>${tet(q.he)}</td><td class="${q.our<0?'neg':''}">${usd(q.our)}</td></tr>`;
+ $('tp').innerHTML=[...new Set([5,10,15,20,25,+(x*100).toFixed(2)])].sort((a,d)=>a-d).map(v=>row(b(v+'%'),split(A,v/100),Math.abs(v-x*100)<.01)).join('');
+ $('ta').innerHTML=[...new Set([50,100,300,500,1000,A])].sort((a,d)=>a-d).map(v=>row(usd(v),split(v,x),v===A)).join('');
+ try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}
+}
+const state=()=>Object.fromEntries(ids.map(i=>[i,$(i).value]));
+const put=o=>{for(const i of ids)if(o[i]!=null){const e=$(i),old=e.value;e.value=o[i];if(!e.value)e.value=old}};
+const say=(i,t)=>{const o=$(i).textContent;$(i).textContent=t;$(i).disabled=true;setTimeout(()=>{$(i).textContent=o;$(i).disabled=false},1500)};
+const cp=async(i,t)=>{try{await navigator.clipboard.writeText(t);say(i,'تم النسخ')}catch{say(i,'تعذّر النسخ')}};
+if(location.hash.length>1)put(Object.fromEntries(new URLSearchParams(location.hash.slice(1))));else try{put(JSON.parse(localStorage.getItem(KEY))||{})}catch{}
+ids.forEach(i=>$(i).addEventListener('input',draw));
+$('reset').onclick=()=>{put(init);draw()};
+$('copy').onclick=()=>cp('copy',`يصل المستلم: ${$('he').textContent}\nيبقى لنا: ${$('our').textContent}\nنسبتنا: ${num('cut')}% من الواصل، ورسوم التحويل ${$('who').value==='us'?'علينا':'على المستلم'}`);
+$('link').onclick=()=>cp('link',location.href.split('#')[0]+'#'+new URLSearchParams(state()));
+draw();
+}
+</script></body></html>
